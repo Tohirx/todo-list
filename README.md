@@ -1,6 +1,6 @@
 ## Introduction
 
-This project is a secure, user-scoped Todo List REST API built with Spring Boot. The system allows authenticated users to create, update, retrieve, and delete tasks while ensuring strict data isolation — each user can only access their own records.
+This project is a secure, user-scoped Todo List REST API built with Spring Boot. The system allows authenticated users to create, update, retrieve, and delete tasks while ensuring strict data isolation; each user can only access their own records.
 The application implements session-based authentication, password hashing, request validation, pagination, DTO-based data transfer, and centralized exception handling.
 
 ## API Endpoints
