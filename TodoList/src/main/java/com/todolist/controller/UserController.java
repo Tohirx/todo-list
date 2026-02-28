@@ -21,32 +21,31 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping("/user/register")
+    @PostMapping("/register")
     public ResponseEntity<UserDTO> registerUserRequest(@RequestBody @Valid RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.registerUser(request));
     }
 
 
-    @PostMapping("/user/tasks")
-    public TaskDTO addTask(@RequestBody @Valid CreateTaskRequest request, @AuthenticationPrincipal AuthUser user) {
-        return userService.addTaskForUser(request, user.getId());
+    @PostMapping("/tasks")
+    public ResponseEntity<TaskDTO> addTask(@RequestBody @Valid CreateTaskRequest request, @AuthenticationPrincipal AuthUser user) {
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.addTaskForUser(request, user.getId()));
     }
 
-    @PatchMapping("user/edit")
+    @PatchMapping("/me")
     public ResponseEntity<UserDTO> updateUserDetail(@RequestBody UpdateUserRequest request,
                                                     @AuthenticationPrincipal AuthUser user) {
         return ResponseEntity.status(HttpStatus.OK).body(userService.updateUser(request, user.getId()));
     }
 
-
-    // add functionality to change username
-    @PatchMapping("user/edit/username")
+    @PatchMapping("/me/username")
     public ResponseEntity<UserDTO> changeUsername(@RequestBody UpdateUsernameRequest request, @AuthenticationPrincipal AuthUser user) {
 
         return ResponseEntity.status(HttpStatus.OK).body(userService.changeUsername(request, user.getId()));
     }
 
-    @PatchMapping("/user/tasks/{taskId}")
+    @PatchMapping("/task/{taskId}")
     public ResponseEntity<TaskDTO> updateTaskRequest(@RequestBody UpdateTaskRequest request,
                                                      @AuthenticationPrincipal AuthUser user,
                                                      @PathVariable long taskId
@@ -56,7 +55,7 @@ public class UserController {
     
     // Add functionality for deleting accounts
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PostMapping("/user/account/delete")
+    @DeleteMapping("/me")
     public void deleteAccount(@AuthenticationPrincipal AuthUser user, HttpSession httpSession) {
         userService.deleteUser(user.getId());
         httpSession.invalidate();
@@ -64,28 +63,28 @@ public class UserController {
     }
 
 
-    @GetMapping("/user/tasks")
+    @GetMapping("/tasks")
     public Page<TaskDTO> getAllTasksForUser(@AuthenticationPrincipal AuthUser user, Pageable pageable) {
         return userService.getAllTasks(user.getId(), pageable);
     }
 
-    @GetMapping("/user/task/{taskId}")
+    @GetMapping("/task/{taskId}")
     public TaskDTO getTaskForUser(@AuthenticationPrincipal AuthUser user, @PathVariable Long taskId) {
         return userService.getTask(taskId, user.getId());
     }
 
-    @DeleteMapping("/user/task/{taskId}")
+    @DeleteMapping("/task/{taskId}")
     @ResponseStatus(value = HttpStatus.NO_CONTENT)
     public void deleteTask(@PathVariable long taskId, @AuthenticationPrincipal AuthUser user) {
         userService.deleteTask(taskId, user.getId());
     }
 
-    @GetMapping("/user/me")
+    @GetMapping("/me")
     public UserDTO currentLoggedInUser(@AuthenticationPrincipal AuthUser user) {
         return userService.findUserById(user.getId());
     }
 
-    @PostMapping("/user/logout")
+    @PostMapping("/logout")
     public void logout(HttpSession httpSession) {
         httpSession.invalidate();
     }
