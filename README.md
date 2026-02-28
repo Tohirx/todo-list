@@ -13,13 +13,13 @@ Base Path: `/api`
 
 | Method | Endpoint              | Description                               | Status Codes |
 |--------|----------------------|-------------------------------------------|-------------|
-| POST   | /auth/register       | Register a new user                       | 201 Created |
+| POST   | /register       | Register a new user                       | 201 Created |
 | POST   | /auth/login          | Authenticate user (create session)        | 200 OK |
-| POST   | /auth/logout         | Invalidate current session                | 200 OK |
-| GET    | /users/me            | Retrieve current authenticated user       | 200 OK |
-| PATCH  | /users/me            | Update user profile details               | 200 OK |
-| PATCH  | /users/me/username   | Update username                           | 200 OK |
-| DELETE | /users/me            | Delete authenticated user account         | 204 No Content |
+| POST   | /logout         | Invalidate current session                | 200 OK |
+| GET    | /me            | Retrieve current authenticated user       | 200 OK |
+| PATCH  | /me            | Update user profile details               | 200 OK |
+| PATCH  | /me/username   | Update username                           | 200 OK |
+| DELETE | /me            | Delete authenticated user account         | 204 No Content |
 
 ---
 
